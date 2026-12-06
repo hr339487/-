@@ -1,0 +1,58 @@
+/* 짝플 공통 스타일 — 우주(밤하늘) 테마 */
+:root{color-scheme:dark;--bg:#080a1e;--pan:rgba(22,24,64,.78);--ink:#eef0ff;--mut:#a3a8dc;--line:#2c2f6b;--acc:#ff5fa2;--acc2:#3a3f86;--glow:rgba(255,95,162,.55);--wood:#3fbf62;--fire:#ff5a4f;--earth:#e3b23c;--metal:#9aa3b5;--water:#4b8dff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,#1d1a55 0,transparent 60%),radial-gradient(900px 600px at -10% 60%,#151b4d 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+h1,h2,h3{font-family:"Orbit","Gowun Dodum",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.hj{font-family:"Song Myung",serif}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(6px)}
+.mut{color:var(--mut)}
+.nw{white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:17px "Orbit",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 22px var(--glow)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;border:1px solid var(--mut);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:22px}
+.sec-h p{max-width:52ch}
+
+/* 상단 메뉴 */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px max(5vw,16px);background:rgba(8,10,30,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Orbit",sans-serif;font-size:26px;text-decoration:none;background:linear-gradient(180deg,#fff 30%,#ffb3d3);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
+.logo small{font-size:13px;-webkit-text-fill-color:var(--mut);margin-left:6px;font-family:"Gowun Dodum",sans-serif}
+.menu{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mut);min-height:44px;display:flex;align-items:center}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.08)}
+.menu a.hot{color:#fff;background:var(--acc);box-shadow:0 0 14px var(--glow)}
+@media(max-width:720px){.nav{padding-bottom:6px}.menu{margin-left:0;width:100%}}
+
+/* 푸터 */
+.foot{border-top:1px solid var(--line);padding:32px max(5vw,16px) 40px;background:rgba(8,10,30,.6);font-size:14px;color:var(--mut)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.foot b{color:var(--ink);font-family:"Orbit",sans-serif;font-weight:400;font-size:20px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot a{color:var(--mut)}
+.foot a:hover{color:var(--ink)}
+
+/* 폼 공통 */
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select,textarea{font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:rgba(8,10,30,.7);color-scheme:dark;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.chk input{width:20px;min-height:20px;flex:none;accent-color:var(--acc)}
+.err{color:var(--fire);font-size:14px;min-height:1.2em;margin:0}
+
+/* 오행 색 */
+.e0{background:var(--wood)}.e1{background:var(--fire)}.e2{background:var(--earth)}.e3{background:var(--metal)}.e4{background:var(--water)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
