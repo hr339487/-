@@ -47,6 +47,11 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 input,select{font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:rgba(8,10,30,.7);color-scheme:dark;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.coach{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--acc);border-radius:14px;background:rgba(255,95,162,.12);box-shadow:0 0 18px rgba(255,95,162,.18);cursor:pointer;color:var(--ink)}
+.coach input{width:24px;min-height:24px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.coach b{display:block;text-wrap:balance;font:16px "Orbit",sans-serif;font-weight:400;color:#fff}
+.coach small{display:block;font-size:13px;color:var(--mut);margin-top:3px;line-height:1.45}
+.coach:has(input:checked){background:rgba(255,95,162,.22)}
 .chk input{width:20px;min-height:20px;accent-color:var(--acc)}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{flex:1;min-height:44px;border:0;background:rgba(8,10,30,.7);color:var(--ink);font:16px "Gowun Dodum",sans-serif;cursor:pointer}
@@ -68,7 +73,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .bar.sel{outline:2px solid #fff;outline-offset:2px}
 .bar b{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--acc);font-weight:400}
 .ax{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
-.ax span.y{color:var(--ink)}
+.ax span{white-space:nowrap;overflow:visible}.ax span.y{color:var(--ink)}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
@@ -197,13 +202,17 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
         <details class="cons"><summary>개인정보 수집·이용 안내 보기</summary>
           <table>
             <tr><th>수집 항목</th><td>이름, 연락처, 성별, 생년월일, 태어난 시간</td></tr>
-            <tr><th>이용 목적</th><td>상세 연애 사주 풀이 제공, 연애 플레이스 추천</td></tr>
+            <tr><th>이용 목적</th><td>상세 연애 사주 풀이 제공, 연애 플레이스 추천, 대면 상담 신청 시 상담 일정 안내</td></tr>
             <tr><th>보유 기간</th><td>수집일로부터 1년 또는 삭제 요청 시 즉시 파기</td></tr>
             <tr><th>국외 이전</th><td>Google LLC(미국, 신청 정보 저장), GitHub, Inc.(미국, 웹사이트 호스팅)</td></tr>
             <tr><th>운영자</th><td id="opn">운영자명·문의처 미기재</td></tr>
           </table>
           <p style="margin:8px 0 0">동의하지 않을 권리가 있으며, 동의하지 않으면 상세 풀이를 볼 수 없어요. 자세한 내용은 <a id="pvl" href="privacy.html" style="color:var(--acc)">개인정보 처리방침</a>을 확인하세요.</p>
         </details>
+        <label class="coach" for="c3">
+          <input type="checkbox" id="c3">
+          <span><b>대면 사주 상담·코칭 신청할게요</b><small>풀이를 직접 만나서 더 자세히 듣고 싶다면 체크하세요. 남겨주신 연락처로 상담 일정을 안내해드려요.</small></span>
+        </label>
         <label class="chk"><input type="checkbox" id="c0"> (필수) 만 14세 이상이에요</label>
         <label class="chk"><input type="checkbox" id="c1"> (필수) 개인정보 수집·이용과 국외 이전(Google·GitHub, 미국)에 동의해요</label>
         <label class="chk"><input type="checkbox" id="c2"> (선택) 연애 플레이스·이벤트 소식을 문자로 받을게요</label>
@@ -491,7 +500,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();const name=$('ln'
  if(!$('c0').checked){$('lerr').textContent='만 14세 이상만 신청할 수 있어요.';return}
  if(!$('c1').checked){$('lerr').textContent='필수 항목인 개인정보 수집·이용에 동의해주세요.';return}
  const btn=e.submitter||$('lf').querySelector('.go');btn.disabled=true;$('lerr').textContent='저장하는 중…';
- lead={name,phone,marketing:$('c2').checked,consent:true,gender:st.g==='f'?'여자':'남자',birth:st.bd,time:st.nt?'':st.bt,consentAt:new Date().toLocaleString('ko-KR'),saju:`${ST[P.ys]}${BR[P.yb]} ${ST[P.ms]}${BR[P.mb]} ${ST[P.ds]}${BR[P.db]} ${P.hs===null?'-':ST[P.hs]+BR[P.hb]}`,places:placeData().map(x=>x[0].n).join(', '),website:$('hp').value};
+ lead={name,phone,marketing:$('c2').checked,coaching:$('c3').checked,consent:true,gender:st.g==='f'?'여자':'남자',birth:st.bd,time:st.nt?'':st.bt,consentAt:new Date().toLocaleString('ko-KR'),saju:`${ST[P.ys]}${BR[P.yb]} ${ST[P.ms]}${BR[P.mb]} ${ST[P.ds]}${BR[P.db]} ${P.hs===null?'-':ST[P.hs]+BR[P.hb]}`,places:placeData().map(x=>x[0].n).join(', '),website:$('hp').value};
  const body=JSON.stringify(lead);let ok=false;
  const res=await window.sendToSheet(JSON.parse(body));ok=res.ok;
  if(!ok&&res.reason==='nourl'){$('lerr').textContent='운영자가 저장 주소(SCRIPT_URL)를 아직 설정하지 않았어요.';btn.disabled=false;return}
